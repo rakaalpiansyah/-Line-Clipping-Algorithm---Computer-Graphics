@@ -1,3 +1,5 @@
+import argparse
+
 import matplotlib.pyplot as plt
 from algorithms.cohen_sutherland import CohenSutherland
 from algorithms.liang_barsky import LiangBarsky
@@ -12,7 +14,7 @@ class ClippingApp:
             "Liang-Barsky": LiangBarsky(**WINDOW)
         }
 
-    def render(self):
+    def render(self, output=None):
         fig, axes = plt.subplots(1, 2, figsize=(14, 7), facecolor='#F4F7F6')
         
         # Metadata Header
@@ -40,7 +42,13 @@ class ClippingApp:
                             fontsize=8, fontweight='bold')
 
         plt.subplots_adjust(top=0.85, bottom=0.1)
-        plt.show()
+        if output is None:
+            plt.show()
+        else:
+            try:
+                fig.savefig(output, bbox_inches="tight")
+            finally:
+                plt.close(fig)
 
     def _setup_plot(self, ax, title):
         # Window Area [cite: 86]
@@ -60,5 +68,12 @@ class ClippingApp:
         ax.legend(loc='upper right', fontsize='small')
 
 if __name__ == "__main__":
-    app = ClippingApp()
-    app.render()
+    parser = argparse.ArgumentParser(description="Bandingkan dua metode kliping garis.")
+    parser.add_argument("--output", help="Simpan hasil ke berkas tanpa membuka jendela.")
+    args = parser.parse_args()
+    if args.output:
+        plt.switch_backend("Agg")
+    try:
+        ClippingApp().render(output=args.output)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))

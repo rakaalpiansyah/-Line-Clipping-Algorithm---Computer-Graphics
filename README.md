@@ -1,6 +1,6 @@
 # 🖥️ Line Clipping Implementation: Cohen-Sutherland & Liang-Barsky
 
-Proyek implementasi algoritma kliping garis (Line Clipping) untuk memenuhi tugas mata kuliah **Grafika Komputer** di Jurusan Informatika, UIN Sunan Gunung Djati Bandun.
+Proyek implementasi algoritma kliping garis (Line Clipping) untuk memenuhi tugas mata kuliah **Grafika Komputer** di Jurusan Informatika, UIN Sunan Gunung Djati Bandung.
 
 ---
 
@@ -45,3 +45,16 @@ Pilih instruksi yang sesuai dengan Sistem Operasi Anda:
 Gunakan pip untuk menginstal dependensi yang tercantum di `requirements.txt`:
 ```bash
 pip install -r requirements.txt
+```
+
+### 4. Menampilkan atau menyimpan grafik
+
+Jalankan `python main.py` untuk membuka kedua grafik dalam satu jendela.
+
+Untuk menyimpan grafik tanpa membuka jendela, jalankan perintah berikut dari folder proyek.
+
+```bash
+python main.py --output perbandingan.png
+```
+
+Gunakan ekstensi `.svg` untuk gambar vektor. Pilih nama baru jika berkas sebelumnya masih diperlukan.
